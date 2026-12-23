@@ -57,6 +57,17 @@ body {
     background-size: 64px 64px;
 }
 .orbit { animation: spin 40s linear infinite; }
+/* Glitch hover: brief RGB-split static on nav links and buttons */
+.glitch:hover { animation: glitch 0.4s steps(2, end) 1; }
+@keyframes glitch {
+    0% { text-shadow: 2px 0 #5ce1ff, -2px 0 #ff2d55; transform: translate(0); }
+    20% { transform: translate(-2px, 1px); clip-path: inset(12% 0 38% 0); text-shadow: -3px 0 #5ce1ff, 3px 0 #d4ff3a; }
+    40% { transform: translate(2px, -1px); clip-path: inset(55% 0 8% 0); text-shadow: 3px 0 #ff2d55, -3px 0 #5ce1ff; }
+    60% { transform: translate(-1px, 0); clip-path: inset(0 0 0 0); text-shadow: -2px 0 #d4ff3a, 2px 0 #5ce1ff; }
+    80% { transform: translate(1px, 1px); text-shadow: 1px 0 #ff2d55; }
+    100% { transform: translate(0); text-shadow: none; clip-path: none; }
+}
+@media (prefers-reduced-motion: reduce) { .glitch:hover { animation: none; } }
 .orbit-rev { animation: spin 60s linear infinite reverse; }
 @keyframes spin { to { transform: rotate(360deg); } }
 .pulse-dot { animation: pulse 2s ease-out infinite; }

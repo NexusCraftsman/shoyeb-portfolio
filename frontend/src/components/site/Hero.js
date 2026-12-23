@@ -85,11 +85,11 @@ export const Hero = () => {
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.3, duration: 1, ease: EASE }}
             className="flex flex-wrap gap-3">
             <Magnetic><button data-testid="hero-cta-chat" onClick={() => scrollToId("echo")}
-              className="group flex items-center gap-2 rounded-full bg-lime px-6 py-3.5 font-semibold text-black transition-transform duration-300 hover:scale-[1.04]">
+              className="glitch group flex items-center gap-2 rounded-full bg-lime px-6 py-3.5 font-semibold text-black transition-transform duration-300 hover:scale-[1.04]">
               <Sparkles className="h-4 w-4" /> Chat with AI Shoyeb
             </button></Magnetic>
             <Magnetic><button data-testid="hero-cta-contact" onClick={() => scrollToId("contact")}
-              className="group flex items-center gap-2 rounded-full border border-white/20 px-6 py-3.5 font-semibold transition-colors duration-300 hover:bg-white hover:text-black">
+              className="glitch group flex items-center gap-2 rounded-full border border-white/20 px-6 py-3.5 font-semibold transition-colors duration-300 hover:bg-white hover:text-black">
               Get in touch <ArrowDownRight className="h-4 w-4 transition-transform duration-300 group-hover:rotate-[-45deg]" />
             </button></Magnetic>
           </motion.div>

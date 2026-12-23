@@ -54,7 +54,7 @@ export const Guestbook = () => {
             <textarea data-testid="guestbook-message-input" maxLength={280} rows={4} value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })}
               placeholder="Your note (280 characters)" className="w-full resize-none rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 outline-none placeholder:text-zinc-500 focus:border-lime" />
             <button data-testid="guestbook-submit-btn" disabled={busy}
-              className="flex w-full items-center justify-center gap-2 rounded-xl bg-lime py-3.5 font-semibold text-black transition-transform duration-200 hover:scale-[1.02] disabled:opacity-50">
+              className="glitch flex w-full items-center justify-center gap-2 rounded-xl bg-lime py-3.5 font-semibold text-black transition-transform duration-200 hover:scale-[1.02] disabled:opacity-50">
               <Send className="h-4 w-4" /> {busy ? "Posting…" : "Pin it to the wall"}
             </button>
           </form>

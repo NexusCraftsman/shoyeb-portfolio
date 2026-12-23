@@ -74,7 +74,7 @@ export const Ideas = () => {
             <input data-testid="idea-title-input" maxLength={80} value={form.title} onChange={set("title")} placeholder="Your AI idea in one line" className={input} />
             <textarea data-testid="idea-details-input" maxLength={600} rows={3} value={form.details} onChange={set("details")} placeholder="What would it do? Who is it for? (optional)" className={`${input} resize-none`} />
             <button data-testid="idea-submit-btn" disabled={busy}
-              className="flex w-full items-center justify-center gap-2 rounded-xl bg-lime py-3.5 font-semibold text-black transition-transform duration-200 hover:scale-[1.02] disabled:opacity-50">
+              className="glitch flex w-full items-center justify-center gap-2 rounded-xl bg-lime py-3.5 font-semibold text-black transition-transform duration-200 hover:scale-[1.02] disabled:opacity-50">
               <Lightbulb className="h-4 w-4" /> {busy ? "Sending…" : "Share my idea"}
             </button>
           </form>

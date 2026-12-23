@@ -16,12 +16,13 @@ from pydantic import BaseModel, EmailStr, Field
 from pymongo import ASCENDING, DESCENDING, IndexModel
 from starlette.middleware.cors import CORSMiddleware
 import re
+import tempfile
 
 import emoji
 from bson import Binary
-from fastapi import Response
+from fastapi import File, Response, UploadFile
 from emergentintegrations.llm.chat import LlmChat, StreamDone, TextDelta, UserMessage
-from emergentintegrations.llm.openai import OpenAITextToSpeech
+from emergentintegrations.llm.openai import OpenAISpeechToText, OpenAITextToSpeech
 
 ROOT_DIR = Path(__file__).parent
 load_dotenv(ROOT_DIR / '.env')
@@ -178,6 +179,28 @@ def clean_for_tts(text: str) -> str:
 
 class TTSIn(BaseModel):
     message_id: str = Field(max_length=64)
+
+
+# ----- Voice input: turns a visitor's recorded question into text -----
+@api.post("/transcribe")
+async def transcribe(audio: UploadFile = File(...)):
+    data = await audio.read()
+    if len(data) < 2048:
+        return {"text": "", "reason": "too_short"}
+    if len(data) > 5 * 1024 * 1024:
+        raise HTTPException(status_code=413, detail="Recording too long")
+    stt = OpenAISpeechToText(api_key=os.environ["EMERGENT_LLM_KEY"])
+    with tempfile.NamedTemporaryFile(suffix=os.path.splitext(audio.filename or "")[1] or ".webm", delete=True) as tmp:
+        tmp.write(data)
+        tmp.flush()
+        try:
+            with open(tmp.name, "rb") as f:
+                resp = await stt.transcribe(file=f, model="gpt-4o-mini-transcribe", response_format="json",
+                                            prompt="Shoyeb, Echo, AI", temperature=0)
+        except Exception as exc:
+            logger.error("stt error: %s", exc)
+            raise HTTPException(status_code=502, detail="Couldn't hear that")
+    return {"text": (resp.text or "").strip(), "reason": None}
 
 
 # ----- AI voice: turns an Echo reply into speech (voice + tone set in generate_speech) -----

@@ -29,6 +29,10 @@ Visitors (recruiters, collaborators, peers); Shoyeb as owner reading his inbox.
 - Hero back to orb (floating + orbit rings), only AI Assistant project kept, scroll progress bar, rotating hero word, magnetic CTAs
 - Scramble/decode effect on section titles (Scramble in Reveal.js); one-line labels added across server.py and site components
 
+## Iteration 4 (2026-12-23)
+- Glitch hover (.glitch in index.css) on nav links + main buttons
+- Talk to Echo: mic button records (MediaRecorder, 30s cap) -> POST /api/transcribe (gpt-4o-mini-transcribe) -> chat -> auto-plays spoken reply
+
 ## Placeholders
 Email shoyeb@example.com, social links "#", location "[Your city]", skills text.
 

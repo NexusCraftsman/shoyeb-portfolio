@@ -38,7 +38,7 @@ export const Contact = () => {
           <div className="mt-10 flex flex-wrap gap-3">
             {PROFILE.socials.map((s) => (
               <a key={s.id} data-testid={`social-link-${s.id}`} href={s.href} target="_blank" rel="noreferrer"
-                className="group flex items-center gap-2 rounded-full border border-white/15 px-5 py-2.5 text-sm transition-colors duration-200 hover:border-lime hover:text-lime">
+                className="glitch group flex items-center gap-2 rounded-full border border-white/15 px-5 py-2.5 text-sm transition-colors duration-200 hover:border-lime hover:text-lime">
                 {s.label} <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover:rotate-45" />
               </a>
             ))}
@@ -50,7 +50,7 @@ export const Contact = () => {
             <input data-testid="contact-email-input" required type="email" value={form.email} onChange={set("email")} placeholder="Your email" className={field} />
             <textarea data-testid="contact-message-input" required rows={5} maxLength={4000} value={form.message} onChange={set("message")} placeholder="Tell me about your idea…" className={`${field} resize-none`} />
             <button data-testid="contact-submit-btn" disabled={busy}
-              className="group mt-8 flex w-full items-center justify-between rounded-full bg-lime px-8 py-5 text-lg font-semibold text-black transition-transform duration-300 hover:scale-[1.02] disabled:opacity-50">
+              className="glitch group mt-8 flex w-full items-center justify-between rounded-full bg-lime px-8 py-5 text-lg font-semibold text-black transition-transform duration-300 hover:scale-[1.02] disabled:opacity-50">
               {busy ? "Sending…" : "Send message"} <ArrowUpRight className="h-6 w-6 transition-transform duration-300 group-hover:rotate-45" />
             </button>
           </form>

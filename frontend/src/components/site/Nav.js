@@ -24,13 +24,13 @@ export const Nav = () => {
       <div className="hidden items-center gap-1 md:flex">
         {LINKS.map(([id, label]) => (
           <button key={id} data-testid={`nav-link-${id}`} onClick={() => scrollToId(id)}
-            className="rounded-full px-4 py-2 text-sm text-zinc-300 transition-colors duration-200 hover:bg-white/5 hover:text-white">
+            className="glitch rounded-full px-4 py-2 text-sm text-zinc-300 transition-colors duration-200 hover:bg-white/5 hover:text-white">
             {label}
           </button>
         ))}
       </div>
       <button data-testid="nav-cta-echo" onClick={() => scrollToId("echo")}
-        className="rounded-full bg-lime px-5 py-2.5 text-sm font-semibold text-black transition-transform duration-300 hover:scale-[1.04]">
+        className="glitch rounded-full bg-lime px-5 py-2.5 text-sm font-semibold text-black transition-transform duration-300 hover:scale-[1.04]">
         Talk to my AI
       </button>
     </nav>
