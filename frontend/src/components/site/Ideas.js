@@ -3,7 +3,7 @@ import axios from "axios";
 import { motion, AnimatePresence } from "framer-motion";
 import { toast } from "sonner";
 import { ChevronUp, Lightbulb } from "lucide-react";
-import { Reveal, Eyebrow } from "./Reveal";
+import { Reveal, Eyebrow, Scramble } from "./Reveal";
 import { API } from "@/lib/site";
 
 const voterId = () => {
@@ -35,6 +35,7 @@ export const Ideas = () => {
   const [busy, setBusy] = useState(false);
   const set = (k) => (e) => setForm({ ...form, [k]: e.target.value });
 
+  // Idea Lab: loads ideas (most votes first) from GET /api/ideas
   useEffect(() => {
     axios.get(`${API}/ideas`).then((r) => setIdeas(Array.isArray(r.data) ? r.data : [])).catch(() => setIdeas([]));
   }, []);
@@ -51,6 +52,7 @@ export const Ideas = () => {
     } catch { toast.error("Couldn't send your idea. Try again."); } finally { setBusy(false); }
   };
 
+  // Upvote: one vote per browser, enforced by the backend
   const vote = async (idea) => {
     try {
       const { data } = await axios.post(`${API}/ideas/${idea.id}/vote`, { voter: voterId() });
@@ -65,7 +67,7 @@ export const Ideas = () => {
       <div className="grid gap-12 lg:grid-cols-12">
         <div className="lg:col-span-5">
           <Eyebrow>(05) — Idea lab</Eyebrow>
-          <Reveal><h2 className="mt-6 font-display text-5xl font-bold leading-[0.95] tracking-tight sm:text-6xl">What AI should we <span className="text-ice">create next?</span></h2></Reveal>
+          <Reveal><h2 className="mt-6 font-display text-5xl font-bold leading-[0.95] tracking-tight sm:text-6xl"><Scramble text="What AI should we " /><span className="text-ice"><Scramble text="create next?" delay={0.3} /></span></h2></Reveal>
           <p className="mt-6 max-w-md text-zinc-300">Pitch me an AI you wish existed. Vote up the ideas you love — the best ones might get built.</p>
           <form onSubmit={submit} className="mt-8 space-y-3">
             <input data-testid="idea-name-input" maxLength={40} value={form.name} onChange={set("name")} placeholder="Your name" className={input} />

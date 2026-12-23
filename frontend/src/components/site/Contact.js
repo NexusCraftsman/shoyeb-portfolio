@@ -2,7 +2,7 @@ import { useState } from "react";
 import axios from "axios";
 import { toast } from "sonner";
 import { ArrowUpRight, Copy } from "lucide-react";
-import { Reveal, Eyebrow } from "./Reveal";
+import { Reveal, Eyebrow, Scramble } from "./Reveal";
 import { API, PROFILE } from "@/lib/site";
 
 const field = "w-full border-b border-white/15 bg-transparent py-4 text-lg outline-none placeholder:text-zinc-500 focus:border-lime transition-colors duration-200";
@@ -12,6 +12,7 @@ export const Contact = () => {
   const [busy, setBusy] = useState(false);
   const set = (k) => (e) => setForm({ ...form, [k]: e.target.value });
 
+  // Contact form -> saved to MongoDB via POST /api/contact (read them at /inbox)
   const submit = async (ev) => {
     ev.preventDefault();
     setBusy(true);
@@ -29,7 +30,7 @@ export const Contact = () => {
       <div className="mx-auto grid max-w-7xl gap-16 px-5 py-32 sm:px-8 lg:grid-cols-12 lg:py-40">
         <div className="lg:col-span-6">
           <Eyebrow>(07) — Contact</Eyebrow>
-          <Reveal><h2 className="mt-6 font-display text-6xl font-bold leading-[0.9] tracking-tight sm:text-8xl">Let's build<br /><span className="text-lime">something.</span></h2></Reveal>
+          <Reveal><h2 className="mt-6 font-display text-6xl font-bold leading-[0.9] tracking-tight sm:text-8xl"><Scramble text="Let's build" /><br /><span className="text-lime"><Scramble text="something." delay={0.3} /></span></h2></Reveal>
           <button data-testid="contact-email-copy-btn" onClick={copy}
             className="group mt-12 flex items-center gap-3 font-display text-2xl text-zinc-200 transition-colors duration-200 hover:text-lime sm:text-3xl">
             {PROFILE.email} <Copy className="h-5 w-5 opacity-60 group-hover:opacity-100" />

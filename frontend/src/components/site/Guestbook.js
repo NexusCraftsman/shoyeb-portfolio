@@ -3,7 +3,7 @@ import axios from "axios";
 import { motion } from "framer-motion";
 import { toast } from "sonner";
 import { Send } from "lucide-react";
-import { Reveal, Eyebrow } from "./Reveal";
+import { Reveal, Eyebrow, Scramble } from "./Reveal";
 import { API } from "@/lib/site";
 
 const when = (iso) => new Date(iso).toLocaleDateString(undefined, { month: "short", day: "numeric" });
@@ -24,6 +24,7 @@ export const Guestbook = () => {
   const [form, setForm] = useState({ name: "", message: "" });
   const [busy, setBusy] = useState(false);
 
+  // Guestbook: loads public notes from GET /api/guestbook
   useEffect(() => {
     axios.get(`${API}/guestbook`).then((r) => setEntries(Array.isArray(r.data) ? r.data : [])).catch(() => setEntries([]));
   }, []);
@@ -45,7 +46,7 @@ export const Guestbook = () => {
       <div className="grid gap-12 lg:grid-cols-12">
         <div className="lg:col-span-4">
           <Eyebrow>(06) — The wall</Eyebrow>
-          <Reveal><h2 className="mt-6 font-display text-5xl font-bold leading-[0.95] tracking-tight sm:text-6xl">Leave your mark<span className="text-lime">.</span></h2></Reveal>
+          <Reveal><h2 className="mt-6 font-display text-5xl font-bold leading-[0.95] tracking-tight sm:text-6xl"><Scramble text="Leave your mark" /><span className="text-lime">.</span></h2></Reveal>
           <p className="mt-6 text-zinc-300">Say hi, drop an idea, share a thought. Every note is public.</p>
           <form onSubmit={submit} className="mt-8 space-y-3">
             <input data-testid="guestbook-name-input" maxLength={40} value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })}

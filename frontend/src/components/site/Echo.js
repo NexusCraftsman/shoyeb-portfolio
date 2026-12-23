@@ -2,9 +2,10 @@ import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { ArrowUp, Bot, Loader2, Square, Volume2 } from "lucide-react";
 import { toast } from "sonner";
-import { Reveal, Eyebrow } from "./Reveal";
+import { Reveal, Eyebrow, Scramble } from "./Reveal";
 import { API } from "@/lib/site";
 
+// Quick-question buttons shown next to the chat
 const PRESETS = [
   ["who", "Who is Shoyeb?"],
   ["build", "What do you build?"],
@@ -12,6 +13,7 @@ const PRESETS = [
 ];
 const HELLO = { role: "assistant", content: "Hey — I'm Echo, Shoyeb's AI twin. Ask me anything about him or about AI." };
 
+// AI CHAT (frontend): sends the visitor's message to POST /api/chat and reads the streamed reply word by word
 const streamChat = async (body, onDelta) => {
   const res = await fetch(`${API}/chat`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
   const reader = res.body.getReader();
@@ -62,6 +64,7 @@ export const Echo = () => {
   useEffect(() => { if (box.current) box.current.scrollTop = box.current.scrollHeight; }, [msgs]);
   useEffect(() => () => { audio.current?.pause(); }, []);
 
+  // AI VOICE (frontend): asks POST /api/tts to turn a reply into speech, then plays the mp3
   const play = async (m) => {
     audio.current?.pause();
     if (voice.id === m.id && voice.state !== "idle") { setVoice({ id: null, state: "idle" }); return; }
@@ -102,7 +105,7 @@ export const Echo = () => {
       <div className="relative grid gap-12 lg:grid-cols-12">
         <div className="lg:col-span-5">
           <Eyebrow>(04) — Interact</Eyebrow>
-          <Reveal><h2 className="mt-6 font-display text-5xl font-bold leading-[0.95] tracking-tight sm:text-7xl">Meet <span className="text-ice">Echo</span>, my AI twin.</h2></Reveal>
+          <Reveal><h2 className="mt-6 font-display text-5xl font-bold leading-[0.95] tracking-tight sm:text-7xl"><Scramble text="Meet " /><span className="text-ice"><Scramble text="Echo" delay={0.15} /></span><Scramble text=", my AI twin." delay={0.3} /></h2></Reveal>
           <Reveal delay={0.1}><p className="mt-6 max-w-md text-zinc-300">An AI version of me that's awake 24/7 — and it talks. Ask it anything, then tap Listen to hear the answer out loud.</p></Reveal>
           <div className="mt-8 flex flex-wrap gap-2">
             {PRESETS.map(([id, q]) => (

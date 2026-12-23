@@ -1,6 +1,6 @@
 import { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
-import { Eyebrow, Reveal } from "./Reveal";
+import { Eyebrow, Reveal, Scramble } from "./Reveal";
 import { PROJECTS } from "@/lib/site";
 
 const Block = ({ label, text }) => (
@@ -10,6 +10,7 @@ const Block = ({ label, text }) => (
   </div>
 );
 
+// One project: the card grows to full screen as you scroll, then the case study fades in
 const Project = ({ p }) => {
   const ref = useRef(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end end"] });
@@ -55,7 +56,7 @@ export const Projects = () => (
   <section id="work" data-testid="projects-section" className="relative">
     <div className="mx-auto max-w-7xl px-5 pt-32 sm:px-8 lg:pt-40">
       <Eyebrow>(03) — Selected work</Eyebrow>
-      <Reveal><h2 className="mt-6 font-display text-5xl font-bold leading-[0.95] tracking-tight sm:text-7xl">Things I've built<span className="text-lime">.</span></h2></Reveal>
+      <Reveal><h2 className="mt-6 font-display text-5xl font-bold leading-[0.95] tracking-tight sm:text-7xl"><Scramble text="Things I've built" /><span className="text-lime">.</span></h2></Reveal>
       <p className="mt-6 max-w-md text-zinc-300">Keep scrolling — each project opens into its full story.</p>
     </div>
     {PROJECTS.map((p) => <Project key={p.id} p={p} />)}

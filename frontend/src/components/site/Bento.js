@@ -1,6 +1,6 @@
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
-import { Reveal, Eyebrow } from "./Reveal";
+import { Reveal, Eyebrow, Scramble } from "./Reveal";
 import { SKILLS } from "@/lib/site";
 
 const Card = ({ s, i }) => {
@@ -40,7 +40,7 @@ export const Bento = () => (
     <div className="mb-16 flex flex-col justify-between gap-6 md:flex-row md:items-end">
       <div>
         <Eyebrow>(02) — What I work with</Eyebrow>
-        <Reveal><h2 className="mt-6 font-display text-5xl font-bold leading-[0.95] tracking-tight sm:text-7xl">The toolkit<span className="text-lime">.</span></h2></Reveal>
+        <Reveal><h2 className="mt-6 font-display text-5xl font-bold leading-[0.95] tracking-tight sm:text-7xl"><Scramble text="The toolkit" /><span className="text-lime">.</span></h2></Reveal>
       </div>
       <p className="max-w-sm text-zinc-400">The areas I spend my days in — from the model all the way to the product.</p>
     </div>

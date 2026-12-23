@@ -8,7 +8,7 @@ export const scrollToId = (id) => {
   else el.scrollIntoView({ behavior: "smooth" });
 };
 
-// Edit these to make the page yours
+// Edit these to make the page yours (name, email, socials, projects, skills)
 export const PROFILE = {
   name: "Shoyeb",
   role: "AI Engineer",

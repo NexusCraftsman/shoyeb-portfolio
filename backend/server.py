@@ -57,6 +57,8 @@ def now_iso() -> str:
 app = FastAPI()
 api = APIRouter(prefix="/api")
 
+# ===== AI TWIN "ECHO" =====
+# Echo's personality and the facts it knows about you. Edit this text to teach Echo more about yourself.
 SYSTEM_PROMPT = """You are ECHO, the AI twin of Shoyeb, living on his personal website.
 Known facts (the ONLY facts you know): his name is Shoyeb and he is an AI engineer who builds intelligent software.
 Rules:
@@ -98,6 +100,7 @@ async def root():
     return {"message": "online"}
 
 
+# ----- Guestbook wall: list and add public notes -----
 @api.get("/guestbook", response_model=List[GuestbookEntry])
 async def list_guestbook(limit: int = Query(60, ge=1, le=200)):
     docs = await db.guestbook.find({}, {"_id": 0}).sort("created_at", -1).limit(limit).to_list(limit)
@@ -112,6 +115,7 @@ async def add_guestbook(body: GuestbookIn):
     return entry
 
 
+# ----- Contact form: saves a message for you -----
 @api.post("/contact")
 async def add_contact(body: ContactIn):
     msg = ContactMsg(id=str(uuid.uuid4()), created_at=now_iso(), **body.model_dump())
@@ -119,6 +123,7 @@ async def add_contact(body: ContactIn):
     return {"ok": True, "id": msg.id}
 
 
+# ----- Private inbox: returns contact messages, needs the INBOX_KEY -----
 @api.get("/inbox", response_model=List[ContactMsg])
 async def inbox(x_inbox_key: str = Header(default="")):
     if not x_inbox_key or x_inbox_key != os.environ["INBOX_KEY"]:
@@ -127,6 +132,7 @@ async def inbox(x_inbox_key: str = Header(default="")):
     return [ContactMsg(**d) for d in docs]
 
 
+# ----- AI chat: streams Echo's reply. Model is chosen in .with_model(...) below -----
 @api.post("/chat")
 async def chat(body: ChatIn):
     session_id = body.session_id or str(uuid.uuid4())
@@ -174,6 +180,7 @@ class TTSIn(BaseModel):
     message_id: str = Field(max_length=64)
 
 
+# ----- AI voice: turns an Echo reply into speech (voice + tone set in generate_speech) -----
 @api.post("/tts")
 async def create_speech(body: TTSIn):
     if not await db.tts_audio.find_one({"message_id": body.message_id}, {"_id": 1}):
@@ -203,6 +210,7 @@ async def get_speech(message_id: str):
                     headers={"Cache-Control": "public, max-age=31536000"})
 
 
+# ----- Idea Lab: list, submit and upvote AI ideas -----
 class IdeaIn(BaseModel):
     name: str = Field(min_length=1, max_length=40)
     title: str = Field(min_length=3, max_length=80)

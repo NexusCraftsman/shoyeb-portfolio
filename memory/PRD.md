@@ -25,6 +25,10 @@ Visitors (recruiters, collaborators, peers); Shoyeb as owner reading his inbox.
 - Echo voice: "Listen" button per reply -> POST /api/tts {message_id} (gpt-4o-mini-tts, voice ash), audio cached in Mongo tts_audio, served at /api/tts/{id}.mp3
 - Idea Lab: public AI idea board with one upvote per browser (/api/ideas, /api/ideas/{id}/vote)
 
+## Iteration 3 (2026-12-23)
+- Hero back to orb (floating + orbit rings), only AI Assistant project kept, scroll progress bar, rotating hero word, magnetic CTAs
+- Scramble/decode effect on section titles (Scramble in Reveal.js); one-line labels added across server.py and site components
+
 ## Placeholders
 Email shoyeb@example.com, social links "#", location "[Your city]", skills text.
 
