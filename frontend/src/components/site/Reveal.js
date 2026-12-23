@@ -7,7 +7,7 @@ const GLYPHS = "abcdefghijklmnopqrstuvwxyz0123456789#%*/";
 // Section-title effect: letters decode from random glyphs when the title scrolls into view
 export const Scramble = ({ text, delay = 0 }) => {
   const ref = useRef(null);
-  const inView = useInView(ref, { once: true, amount: 0.15 });
+  const inView = useInView(ref, { amount: 0.15 });
   const [out, setOut] = useState(text);
   useEffect(() => {
     if (!inView) return undefined;
