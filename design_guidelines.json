@@ -1,0 +1,207 @@
+{
+  "project_name": "Shoyeb // Neural Architect & AI Systems Engineer Portfolio",
+  "app_type": "landing_page",
+  "persona_summary": "E1 curated dark cinematic futuristic portfolio for Shoyeb. Fusion of high-end Swiss typography discipline, Apple keynote scroll-driven storytelling physics, and deep obsidian/matrix neural aesthetics.",
+  "theme": {
+    "default_mode": "dark",
+    "background": "#050507",
+    "surface": "#0c0d12",
+    "surface_elevated": "#13151f",
+    "border_subtle": "rgba(255, 255, 255, 0.08)",
+    "border_accent": "rgba(99, 102, 241, 0.35)",
+    "text_primary": "#F8FAFC",
+    "text_secondary": "#94A3B8",
+    "text_muted": "#64748B",
+    "accent_primary": "#6366F1",
+    "accent_cyan": "#06B6D4",
+    "accent_emerald": "#10B981",
+    "glow_indigo": "rgba(99, 102, 241, 0.15)",
+    "glow_cyan": "rgba(6, 182, 212, 0.12)"
+  },
+  "typography": {
+    "font_family_heading": "'Space Grotesk', 'Cabinet Grotesk', 'Outfit', sans-serif",
+    "font_family_body": "'Plus Jakarta Sans', 'Inter', sans-serif",
+    "font_family_mono": "'JetBrains Mono', 'Fira Code', monospace",
+    "hierarchy": {
+      "h1": "text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.08]",
+      "h2": "text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-tight leading-snug",
+      "h3": "text-xl sm:text-2xl font-medium tracking-normal",
+      "body": "text-base leading-relaxed text-slate-300",
+      "overline": "text-xs font-mono uppercase tracking-[0.25em] text-cyan-400/90"
+    }
+  },
+  "layout_and_grids": {
+    "max_width": "max-w-7xl mx-auto px-4 sm:px-6 lg:px-8",
+    "spacing_philosophy": "Generous Apple-keynote breathing room (py-24 to py-36 for core sections, gap-8 to gap-12)",
+    "header_spec": "Fixed top-0 left-0 right-0 z-50 backdrop-blur-2xl bg-[#050507]/80 border-b border-white/10 h-16 sm:h-20 flex items-center px-6 lg:px-12",
+    "bento_grid_spec": "grid grid-cols-1 md:grid-cols-8 lg:grid-cols-12 gap-6 lg:gap-8"
+  },
+  "motion_and_scroll_physics": {
+    "smooth_scroll": {
+      "library": "lenis",
+      "config": {
+        "duration": 1.2,
+        "easing": "easeOutExpo",
+        "smoothTouch": false
+      }
+    },
+    "apple_easing_curve": [0.16, 1, 0.3, 1],
+    "key_animations": [
+      "Kinetic hero masked text reveal with staggerChildren (0.12s)",
+      "Sticky scroll storytelling chapters with opacity and scale transforms (0.8 -> 1 -> 0.8)",
+      "Tracing beam border glow on high-value cards with subtle blur-md backlight",
+      "Interactive 3D tilt on project & skill cards via Framer Motion useMotionValue"
+    ]
+  },
+  "image_urls": {
+    "hero_portrait": {
+      "url": "https://images.pexels.com/photos/5474040/pexels-photo-5474040.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "alt": "Shoyeb neural profile with digital projection",
+      "category": "hero",
+      "usage": "Hero or About floating holographic profile badge with subtle gradient ring overlay"
+    },
+    "about_coder_portrait": {
+      "url": "https://images.pexels.com/photos/5474038/pexels-photo-5474038.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "alt": "Shoyeb AI Systems Engineer close-up",
+      "category": "about",
+      "usage": "About Bio card with high-tech HUD overlay and live status indicators"
+    },
+    "neural_network_texture": {
+      "url": "https://images.unsplash.com/photo-1639322537228-f710d846310a?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2MzR8MHwxfHNlYXJjaHwzfHxkYXJrJTIwZnV0dXJpc3RpYyUyMG5ldXJhbCUyMG5ldHdvcmslMjBhYnN0cmFjdHxlbnwwfHx8fDE3OTgwNDg4MjZ8MA&ixlib=rb-4.1.0&q=85",
+      "alt": "Dark futuristic neural lattice",
+      "category": "background_texture",
+      "usage": "Storytelling Chapter 1 and Bento card background with 25% opacity scrim"
+    },
+    "cyber_circuit_abstract": {
+      "url": "https://images.pexels.com/photos/14314636/pexels-photo-14314636.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "alt": "Futuristic digital neural eye visual",
+      "category": "feature_visual",
+      "usage": "AI Agent / LLM Architecture sticky scene feature container"
+    }
+  },
+  "sections_breakdown": [
+    {
+      "id": "hero",
+      "title": "Kinetic Masked Hero",
+      "description": "Bold visual entry with overline 'AI ARCHITECT // SYSTEM DESIGNER', masked line reveal for 'ENGINEERING INTELLIGENCE INTO REALITY.', dynamic interactive prompt input or Quick Action buttons, live availability radar pulse.",
+      "data_testids": [
+        "hero-section",
+        "hero-title",
+        "hero-cta-chat",
+        "hero-cta-contact",
+        "hero-availability-badge"
+      ]
+    },
+    {
+      "id": "about",
+      "title": "About & Bio // The Architect Dossier",
+      "description": "Asymmetrical split with Shoyeb's profile HUD card, key career milestones, philosophy on autonomous agents and edge neural inference, live stats (Latency reduced, models deployed, tokens orchestrated).",
+      "data_testids": [
+        "about-section",
+        "about-bio-text",
+        "about-stat-models",
+        "about-stat-latency"
+      ]
+    },
+    {
+      "id": "apple-storytelling",
+      "title": "Apple Keynote Sticky-Scroll Journey",
+      "description": "3-phase sticky scroll container: Scene 1 'Foundations: Deep LLM Fine-Tuning & Quantization', Scene 2 'Architecture: Multi-Agent Swarms & RAG at Scale', Scene 3 'Production: Zero-Latency Real-Time Inference Engines'. Features synchronized progress pill & code telemetry.",
+      "data_testids": [
+        "storytelling-section",
+        "storytelling-scene-1",
+        "storytelling-scene-2",
+        "storytelling-scene-3",
+        "storytelling-progress-indicator"
+      ]
+    },
+    {
+      "id": "skills-bento",
+      "title": "Skills & Tech Stack Bento Matrix",
+      "description": "Tetris bento grid spanning Frameworks (PyTorch, LangChain, vLLM, TensorRT), Infrastructure (CUDA, Kubernetes, Triton), Frontend & UX (React, Next.js, WebSockets, Three.js), and Specializations with animated proficiency gauges.",
+      "data_testids": [
+        "skills-bento-section",
+        "bento-card-frameworks",
+        "bento-card-infra",
+        "bento-card-rag",
+        "bento-card-evals"
+      ]
+    },
+    {
+      "id": "marquee",
+      "title": "Living Architectural Ribbon",
+      "description": "Slow editorial marquee built with react-fast-marquee. Low contrast, muted monospace items: 'AUTONOMOUS AGENTS • FP8 QUANTIZATION • NEURAL RERANKING • DISTRIBUTED CUDA • SPECULATIVE DECODING • EMBEDDING SPACES'.",
+      "data_testids": [
+        "tech-marquee"
+      ]
+    },
+    {
+      "id": "ai-chat",
+      "title": "Interactive 'AI Shoyeb' Terminal",
+      "description": "Interactive, simulated neural twin chat interface where visitors ask Shoyeb's AI about his experience, stack preferences, hackathons, or project philosophy. Pre-loaded suggested questions (e.g. 'What is your RAG philosophy?', 'How do you optimize vLLM inference?', 'Can we collaborate?'). High-tech typing simulation with quick response presets.",
+      "data_testids": [
+        "ai-chat-section",
+        "ai-chat-input",
+        "ai-chat-send-btn",
+        "ai-chat-messages-container",
+        "ai-chat-preset-rag",
+        "ai-chat-preset-experience",
+        "ai-chat-preset-hire"
+      ]
+    },
+    {
+      "id": "guestbook",
+      "title": "Public Neural Guestbook Wall",
+      "description": "Community wall where visitors can leave brief messages, sign with name and handle, and view thoughts left by other visitors and engineers. Stored locally/in-memory with rich initial seed entries, filterable tags, and timestamp indicators.",
+      "data_testids": [
+        "guestbook-section",
+        "guestbook-name-input",
+        "guestbook-message-input",
+        "guestbook-submit-btn",
+        "guestbook-entries-list"
+      ]
+    },
+    {
+      "id": "contact",
+      "title": "Contact Nexus & Transmission Form",
+      "description": "High-contrast transmission form with fields for Name, Email, Subject/Project, Budget/Timeline, Message. Shows owner direct email 'shoyeb@ai-systems.dev' with 1-click copy, GitHub, X (Twitter), LinkedIn, HuggingFace links. Messages stored and toast confirmation via Sonner.",
+      "data_testids": [
+        "contact-section",
+        "contact-name-input",
+        "contact-email-input",
+        "contact-message-input",
+        "contact-submit-btn",
+        "contact-email-copy-btn",
+        "social-link-github",
+        "social-link-linkedin",
+        "social-link-twitter"
+      ]
+    },
+    {
+      "id": "footer",
+      "title": "Cinematic Monumental Footer",
+      "description": "Massive 'SHOYEB // 2026' typographic imprint, system status indicator ('ALL NEURAL CLUSTERS OPERATIONAL'), timezone clock (UTC), and smooth back-to-top trigger.",
+      "data_testids": [
+        "footer-section",
+        "footer-status-pill",
+        "footer-back-to-top"
+      ]
+    }
+  ],
+  "instructions_to_main_agent": [
+    "1. Keep code clean and modular in .js files (not .tsx) adhering to React 19 and Tailwind CSS standards.",
+    "2. Initialize Lenis for smooth momentum scrolling with appropriate requestAnimationFrame loop.",
+    "3. Use dark palette strictly: #050507 base, never flat grey. Use subtle tinted borders (white/10).",
+    "4. Headers, dropdowns, and overlays MUST NOT use transparent backgrounds. Always apply backdrop-blur-xl and at least 70% dark opacity.",
+    "5. Ensure all interactive buttons, inputs, guestbook cards, and AI chat components carry the mandated data-testid attributes.",
+    "6. Include mock intelligence in 'AI Shoyeb' with realistic, witty, and deeply technical responses regarding LLM architectures, CUDA kernels, and engineering mindset.",
+    "7. Store guestbook entries and contact transmissions reliably in component state and localStorage so submissions persist during the session."
+  ],
+  "UNIVERSAL GUIDELINES FOR MAIN AGENT": {
+    "avoid_ai_slop": "No generic centered hero cards or rainbow gradient blobs. Rely on crisp 1px borders, subtle glow radial bleeds, typography hierarchy, and deliberate asymmetrical bento cards.",
+    "no_universal_transition": "Never use 'transition: all' globally. Target specific properties: 'transition-colors duration-200' or 'transition-opacity duration-300'.",
+    "no_center_container": "Do not center align .App container.",
+    "icons": "Use lucide-react icons exclusively. No emoji icons for system badges or technical status.",
+    "toasts": "Use Sonner for contact form submission and guestbook acknowledgments."
+  }
+}

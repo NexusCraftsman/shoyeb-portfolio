@@ -1,0 +1,102 @@
+import { useEffect, useRef, useState } from "react";
+import { motion } from "framer-motion";
+import { ArrowUp, Bot } from "lucide-react";
+import { Reveal, Eyebrow } from "./Reveal";
+import { API } from "@/lib/site";
+
+const PRESETS = [
+  ["who", "Who is Shoyeb?"],
+  ["build", "What do you build?"],
+  ["hire", "Can we work together?"],
+];
+const HELLO = { role: "assistant", content: "Hey — I'm Echo, Shoyeb's AI twin. Ask me anything about him or about AI." };
+
+const streamChat = async (body, onDelta) => {
+  const res = await fetch(`${API}/chat`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+  const reader = res.body.getReader();
+  const decoder = new TextDecoder();
+  let buffer = "", sid = null;
+  while (true) {
+    const { value, done } = await reader.read();
+    if (done) break;
+    buffer += decoder.decode(value, { stream: true });
+    const events = buffer.split("\n\n");
+    buffer = events.pop();
+    for (const e of events) {
+      if (!e.startsWith("data: ")) continue;
+      const m = JSON.parse(e.slice(6));
+      if (m.delta) onDelta(m.delta);
+      if (m.done) sid = m.session_id;
+      if (m.error) throw new Error(m.error);
+    }
+  }
+  return sid;
+};
+
+const Bubble = ({ m, last, busy }) => (
+  <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }}
+    className={`max-w-[85%] rounded-2xl px-4 py-3 text-sm leading-relaxed sm:text-base ${m.role === "user" ? "ml-auto bg-lime text-black" : "border border-white/10 bg-white/[0.04] text-zinc-100"}`}>
+    <span className={last && busy && m.role === "assistant" ? "caret" : ""}>{m.content}</span>
+  </motion.div>
+);
+
+export const Echo = () => {
+  const [msgs, setMsgs] = useState([HELLO]);
+  const [text, setText] = useState("");
+  const [busy, setBusy] = useState(false);
+  const box = useRef(null);
+  useEffect(() => { if (box.current) box.current.scrollTop = box.current.scrollHeight; }, [msgs]);
+
+  const send = async (q) => {
+    const message = (q ?? text).trim();
+    if (!message || busy) return;
+    setText(""); setBusy(true);
+    setMsgs((p) => [...p, { role: "user", content: message }, { role: "assistant", content: "" }]);
+    const append = (d) => setMsgs((p) => [...p.slice(0, -1), { ...p[p.length - 1], content: p[p.length - 1].content + d }]);
+    try {
+      const sid = await streamChat({ session_id: localStorage.getItem("echo_sid"), message }, append);
+      if (sid) localStorage.setItem("echo_sid", sid);
+    } catch (e) {
+      append(e.message || "Echo is offline for a moment. Try again shortly.");
+    } finally { setBusy(false); }
+  };
+
+  return (
+    <section id="echo" data-testid="ai-chat-section" className="relative mx-auto max-w-7xl px-5 py-32 sm:px-8 lg:py-40">
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(50%_40%_at_20%_50%,rgba(92,225,255,0.08),transparent_70%)]" />
+      <div className="relative grid gap-12 lg:grid-cols-12">
+        <div className="lg:col-span-5">
+          <Eyebrow>(03) — Interact</Eyebrow>
+          <Reveal><h2 className="mt-6 font-display text-5xl font-bold leading-[0.95] tracking-tight sm:text-7xl">Meet <span className="text-ice">Echo</span>, my AI twin.</h2></Reveal>
+          <Reveal delay={0.1}><p className="mt-6 max-w-md text-zinc-300">An AI version of me that's awake 24/7. Ask it who I am, what I do, or how we could build something together.</p></Reveal>
+          <div className="mt-8 flex flex-wrap gap-2">
+            {PRESETS.map(([id, q]) => (
+              <button key={id} data-testid={`ai-chat-preset-${id}`} disabled={busy} onClick={() => send(q)}
+                className="rounded-full border border-white/15 px-4 py-2 text-sm text-zinc-200 transition-colors duration-200 hover:border-lime hover:text-lime disabled:opacity-50">{q}</button>
+            ))}
+          </div>
+        </div>
+        <Reveal className="lg:col-span-7">
+          <div className="overflow-hidden rounded-3xl border border-white/10 bg-[#0c0d12]/90 shadow-[0_0_120px_-40px_rgba(212,255,58,0.35)] backdrop-blur-xl">
+            <div className="flex items-center gap-3 border-b border-white/10 px-5 py-4">
+              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-lime text-black"><Bot className="h-5 w-5" /></span>
+              <div><p className="text-sm font-semibold">Echo</p><p className="font-mono text-xs text-zinc-400">{busy ? "thinking…" : "online"}</p></div>
+              <span className="pulse-dot ml-auto h-2 w-2 rounded-full bg-lime" />
+            </div>
+            <div ref={box} data-testid="ai-chat-messages-container" data-lenis-prevent className="flex h-[420px] flex-col gap-3 overflow-y-auto p-5">
+              {msgs.map((m, i) => <Bubble key={i} m={m} last={i === msgs.length - 1} busy={busy} />)}
+            </div>
+            <form onSubmit={(e) => { e.preventDefault(); send(); }} className="flex gap-2 border-t border-white/10 p-3">
+              <input data-testid="ai-chat-input" value={text} onChange={(e) => setText(e.target.value)} maxLength={1000}
+                placeholder="Ask Echo anything…" className="flex-1 rounded-full bg-white/[0.05] px-5 py-3 text-sm outline-none placeholder:text-zinc-500 focus:ring-1 focus:ring-lime" />
+              <button data-testid="ai-chat-send-btn" disabled={busy || !text.trim()}
+                className="flex h-12 w-12 items-center justify-center rounded-full bg-lime text-black transition-transform duration-200 hover:scale-105 disabled:opacity-40">
+                <ArrowUp className="h-5 w-5" />
+              </button>
+            </form>
+          </div>
+        </Reveal>
+      </div>
+    </section>
+  );
+};
