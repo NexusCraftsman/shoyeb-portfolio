@@ -20,7 +20,7 @@ const Card = ({ s, i }) => {
       <motion.div data-testid={`bento-card-${s.id}`} onMouseMove={move} onMouseLeave={() => { x.set(0.5); y.set(0.5); }}
         style={{ rotateX: rx, rotateY: ry, transformPerspective: 900 }}
         className={`group relative flex h-full flex-col justify-between overflow-hidden rounded-3xl border border-white/10 bg-[#0c0d12] p-7 sm:p-9 ${big ? "min-h-[340px]" : "min-h-[260px]"}`}>
-        {big && <img src="/img/lattice.jpg" alt="" className="absolute inset-0 h-full w-full object-cover opacity-30 transition-opacity duration-700 group-hover:opacity-50" />}
+        {big && <img src="/img/nodes.jpg" alt="" className="absolute inset-0 h-full w-full object-cover opacity-30 transition-opacity duration-700 group-hover:opacity-50" />}
         <motion.div style={{ background: glow }} className="pointer-events-none absolute inset-0" />
         <div className="relative flex items-start justify-between">
           <span className="font-mono text-xs text-lime">{s.tag}</span>

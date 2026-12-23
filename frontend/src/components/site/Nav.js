@@ -2,7 +2,7 @@ import { motion } from "framer-motion";
 import { Logo } from "./Logo";
 import { EASE, scrollToId } from "@/lib/site";
 
-const LINKS = [["about", "About"], ["craft", "Craft"], ["echo", "Echo"], ["wall", "Wall"], ["contact", "Contact"]];
+const LINKS = [["about", "About"], ["work", "Work"], ["echo", "Echo"], ["ideas", "Ideas"], ["wall", "Wall"], ["contact", "Contact"]];
 
 export const Nav = () => (
   <motion.header

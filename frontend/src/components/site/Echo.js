@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
-import { ArrowUp, Bot } from "lucide-react";
+import { ArrowUp, Bot, Loader2, Square, Volume2 } from "lucide-react";
+import { toast } from "sonner";
 import { Reveal, Eyebrow } from "./Reveal";
 import { API } from "@/lib/site";
 
@@ -15,7 +16,7 @@ const streamChat = async (body, onDelta) => {
   const res = await fetch(`${API}/chat`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
   const reader = res.body.getReader();
   const decoder = new TextDecoder();
-  let buffer = "", sid = null;
+  let buffer = "", result = {};
   while (true) {
     const { value, done } = await reader.read();
     if (done) break;
@@ -26,17 +27,28 @@ const streamChat = async (body, onDelta) => {
       if (!e.startsWith("data: ")) continue;
       const m = JSON.parse(e.slice(6));
       if (m.delta) onDelta(m.delta);
-      if (m.done) sid = m.session_id;
+      if (m.done) result = m;
       if (m.error) throw new Error(m.error);
     }
   }
-  return sid;
+  return result;
 };
 
-const Bubble = ({ m, last, busy }) => (
+const BASE = process.env.REACT_APP_BACKEND_URL;
+
+const VoiceBtn = ({ m, state, onPlay }) => (
+  <button data-testid={`ai-chat-voice-btn-${m.id}`} onClick={() => onPlay(m)} aria-label="Hear Echo say this"
+    className="mt-2 flex items-center gap-1.5 font-mono text-xs text-zinc-400 transition-colors duration-200 hover:text-lime">
+    {state === "loading" ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : state === "playing" ? <Square className="h-3.5 w-3.5 text-lime" /> : <Volume2 className="h-3.5 w-3.5" />}
+    {state === "loading" ? "Tuning voice…" : state === "playing" ? "Speaking — tap to stop" : "Listen"}
+  </button>
+);
+
+const Bubble = ({ m, last, busy, voice, onPlay }) => (
   <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }}
     className={`max-w-[85%] rounded-2xl px-4 py-3 text-sm leading-relaxed sm:text-base ${m.role === "user" ? "ml-auto bg-lime text-black" : "border border-white/10 bg-white/[0.04] text-zinc-100"}`}>
     <span className={last && busy && m.role === "assistant" ? "caret" : ""}>{m.content}</span>
+    {m.id && <VoiceBtn m={m} state={voice.id === m.id ? voice.state : "idle"} onPlay={onPlay} />}
   </motion.div>
 );
 
@@ -44,8 +56,30 @@ export const Echo = () => {
   const [msgs, setMsgs] = useState([HELLO]);
   const [text, setText] = useState("");
   const [busy, setBusy] = useState(false);
+  const [voice, setVoice] = useState({ id: null, state: "idle" });
   const box = useRef(null);
+  const audio = useRef(null);
   useEffect(() => { if (box.current) box.current.scrollTop = box.current.scrollHeight; }, [msgs]);
+  useEffect(() => () => { audio.current?.pause(); }, []);
+
+  const play = async (m) => {
+    audio.current?.pause();
+    if (voice.id === m.id && voice.state !== "idle") { setVoice({ id: null, state: "idle" }); return; }
+    setVoice({ id: m.id, state: "loading" });
+    try {
+      const res = await fetch(`${API}/tts`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ message_id: m.id }) });
+      if (!res.ok) throw new Error();
+      const { url } = await res.json();
+      const a = new Audio(`${BASE}${url}`);
+      audio.current = a;
+      a.onended = () => setVoice({ id: null, state: "idle" });
+      a.onplaying = () => setVoice({ id: m.id, state: "playing" });
+      await a.play();
+    } catch {
+      setVoice({ id: null, state: "idle" });
+      toast.error("Echo's voice is unavailable right now. Try again.");
+    }
+  };
 
   const send = async (q) => {
     const message = (q ?? text).trim();
@@ -54,8 +88,9 @@ export const Echo = () => {
     setMsgs((p) => [...p, { role: "user", content: message }, { role: "assistant", content: "" }]);
     const append = (d) => setMsgs((p) => [...p.slice(0, -1), { ...p[p.length - 1], content: p[p.length - 1].content + d }]);
     try {
-      const sid = await streamChat({ session_id: localStorage.getItem("echo_sid"), message }, append);
-      if (sid) localStorage.setItem("echo_sid", sid);
+      const done = await streamChat({ session_id: localStorage.getItem("echo_sid"), message }, append);
+      if (done.session_id) localStorage.setItem("echo_sid", done.session_id);
+      if (done.message_id) setMsgs((p) => [...p.slice(0, -1), { ...p[p.length - 1], id: done.message_id }]);
     } catch (e) {
       append(e.message || "Echo is offline for a moment. Try again shortly.");
     } finally { setBusy(false); }
@@ -66,9 +101,9 @@ export const Echo = () => {
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(50%_40%_at_20%_50%,rgba(92,225,255,0.08),transparent_70%)]" />
       <div className="relative grid gap-12 lg:grid-cols-12">
         <div className="lg:col-span-5">
-          <Eyebrow>(03) — Interact</Eyebrow>
+          <Eyebrow>(04) — Interact</Eyebrow>
           <Reveal><h2 className="mt-6 font-display text-5xl font-bold leading-[0.95] tracking-tight sm:text-7xl">Meet <span className="text-ice">Echo</span>, my AI twin.</h2></Reveal>
-          <Reveal delay={0.1}><p className="mt-6 max-w-md text-zinc-300">An AI version of me that's awake 24/7. Ask it who I am, what I do, or how we could build something together.</p></Reveal>
+          <Reveal delay={0.1}><p className="mt-6 max-w-md text-zinc-300">An AI version of me that's awake 24/7 — and it talks. Ask it anything, then tap Listen to hear the answer out loud.</p></Reveal>
           <div className="mt-8 flex flex-wrap gap-2">
             {PRESETS.map(([id, q]) => (
               <button key={id} data-testid={`ai-chat-preset-${id}`} disabled={busy} onClick={() => send(q)}
@@ -84,7 +119,7 @@ export const Echo = () => {
               <span className="pulse-dot ml-auto h-2 w-2 rounded-full bg-lime" />
             </div>
             <div ref={box} data-testid="ai-chat-messages-container" data-lenis-prevent className="flex h-[420px] flex-col gap-3 overflow-y-auto p-5">
-              {msgs.map((m, i) => <Bubble key={i} m={m} last={i === msgs.length - 1} busy={busy} />)}
+              {msgs.map((m, i) => <Bubble key={i} m={m} last={i === msgs.length - 1} busy={busy} voice={voice} onPlay={play} />)}
             </div>
             <form onSubmit={(e) => { e.preventDefault(); send(); }} className="flex gap-2 border-t border-white/10 p-3">
               <input data-testid="ai-chat-input" value={text} onChange={(e) => setText(e.target.value)} maxLength={1000}

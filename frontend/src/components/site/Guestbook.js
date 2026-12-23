@@ -44,7 +44,7 @@ export const Guestbook = () => {
     <section id="wall" data-testid="guestbook-section" className="mx-auto max-w-7xl px-5 py-32 sm:px-8 lg:py-40">
       <div className="grid gap-12 lg:grid-cols-12">
         <div className="lg:col-span-4">
-          <Eyebrow>(04) — The wall</Eyebrow>
+          <Eyebrow>(06) — The wall</Eyebrow>
           <Reveal><h2 className="mt-6 font-display text-5xl font-bold leading-[0.95] tracking-tight sm:text-6xl">Leave your mark<span className="text-lime">.</span></h2></Reveal>
           <p className="mt-6 text-zinc-300">Say hi, drop an idea, share a thought. Every note is public.</p>
           <form onSubmit={submit} className="mt-8 space-y-3">

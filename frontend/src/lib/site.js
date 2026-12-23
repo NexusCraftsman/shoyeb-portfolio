@@ -26,6 +26,25 @@ export const MARQUEE = [
   "Neural networks", "Prompt engineering", "Model evaluation", "Intelligent products",
 ];
 
+// Placeholder projects — replace with your real work
+export const PROJECTS = [
+  { id: "agent", no: "01", name: "[Project name] — AI Assistant", year: "[Year]", img: "/img/agent.jpg",
+    tags: ["LLMs", "Agents", "Voice"],
+    problem: "[What problem did this solve, and for whom?]",
+    approach: "[How you built it — models, tools, architecture.]",
+    result: "[What happened after launch — impact, users, learnings.]" },
+  { id: "rag", no: "02", name: "[Project name] — Knowledge Engine", year: "[Year]", img: "/img/rag.jpg",
+    tags: ["RAG", "Search", "Embeddings"],
+    problem: "[What problem did this solve, and for whom?]",
+    approach: "[How you built it — models, tools, architecture.]",
+    result: "[What happened after launch — impact, users, learnings.]" },
+  { id: "vision", no: "03", name: "[Project name] — Vision System", year: "[Year]", img: "/img/vision.jpg",
+    tags: ["Computer vision", "ML"],
+    problem: "[What problem did this solve, and for whom?]",
+    approach: "[How you built it — models, tools, architecture.]",
+    result: "[What happened after launch — impact, users, learnings.]" },
+];
+
 export const SKILLS = [
   { id: "llm", title: "LLMs & Agents", text: "Designing assistants and agents that reason, use tools and get real work done.", span: "md:col-span-7", tag: "01" },
   { id: "rag", title: "Retrieval & Knowledge", text: "Grounding models in your own data so answers stay accurate.", span: "md:col-span-5", tag: "02" },

@@ -19,6 +19,12 @@ Visitors (recruiters, collaborators, peers); Shoyeb as owner reading his inbox.
 - Public guestbook wall, contact form + copy email + socials, footer with live clock
 - Private /inbox page for contact messages (key in test_credentials.md)
 
+## Iteration 2 (2026-12-23)
+- User asked to keep original design (background revert) and swap images: new hero head, story server hall, bento nodes
+- Projects section: 3 placeholder projects, each zooms to full screen and reveals Problem/Approach/Result case study (PROJECTS in site.js)
+- Echo voice: "Listen" button per reply -> POST /api/tts {message_id} (gpt-4o-mini-tts, voice ash), audio cached in Mongo tts_audio, served at /api/tts/{id}.mp3
+- Idea Lab: public AI idea board with one upvote per browser (/api/ideas, /api/ideas/{id}/vote)
+
 ## Placeholders
 Email shoyeb@example.com, social links "#", location "[Your city]", skills text.
 

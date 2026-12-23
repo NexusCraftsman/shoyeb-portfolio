@@ -38,7 +38,7 @@ export const Story = () => {
           How I build <span className="text-lime">intelligence</span>
         </motion.h2>
         <motion.div style={{ scale, borderRadius: radius }} className="relative h-full w-full overflow-hidden">
-          <motion.img style={{ scale: imgScale }} src="/img/chip.jpg" alt="Glowing AI chip" className="h-full w-full object-cover" />
+          <motion.img style={{ scale: imgScale }} src="/img/hall.jpg" alt="Glowing AI server hall" className="h-full w-full object-cover" />
           <div className="absolute inset-0 bg-gradient-to-t from-[#050507] via-[#050507]/50 to-transparent" />
           {SCENES.map((s, i) => <Scene key={s.id} s={s} i={i} progress={scrollYProgress} />)}
           <div data-testid="storytelling-progress-indicator" className="absolute right-5 top-1/2 h-40 w-[2px] -translate-y-1/2 bg-white/15 sm:right-10">

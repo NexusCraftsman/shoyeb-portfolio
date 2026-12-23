@@ -8,6 +8,8 @@ import { Echo } from "@/components/site/Echo";
 import { Guestbook } from "@/components/site/Guestbook";
 import { Contact } from "@/components/site/Contact";
 import { Footer } from "@/components/site/Footer";
+import { Projects } from "@/components/site/Projects";
+import { Ideas } from "@/components/site/Ideas";
 
 export default function Home() {
   return (
@@ -18,7 +20,9 @@ export default function Home() {
       <About />
       <Story />
       <Bento />
+      <Projects />
       <Echo />
+      <Ideas />
       <Guestbook />
       <Contact />
       <Footer />

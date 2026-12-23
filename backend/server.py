@@ -15,7 +15,13 @@ from motor.motor_asyncio import AsyncIOMotorClient
 from pydantic import BaseModel, EmailStr, Field
 from pymongo import ASCENDING, DESCENDING, IndexModel
 from starlette.middleware.cors import CORSMiddleware
+import re
+
+import emoji
+from bson import Binary
+from fastapi import Response
 from emergentintegrations.llm.chat import LlmChat, StreamDone, TextDelta, UserMessage
+from emergentintegrations.llm.openai import OpenAITextToSpeech
 
 ROOT_DIR = Path(__file__).parent
 load_dotenv(ROOT_DIR / '.env')
@@ -27,7 +33,11 @@ logger = logging.getLogger(__name__)
 INDEXES: dict[str, list[IndexModel]] = {
     "guestbook": [IndexModel([("created_at", DESCENDING)], name="created_desc")],
     "contacts": [IndexModel([("created_at", DESCENDING)], name="created_desc")],
-    "chat_messages": [IndexModel([("session_id", ASCENDING), ("created_at", ASCENDING)], name="session_time")],
+    "chat_messages": [IndexModel([("session_id", ASCENDING), ("created_at", ASCENDING)], name="session_time"),
+                      IndexModel([("id", ASCENDING)], name="id", sparse=True)],
+    "tts_audio": [IndexModel([("message_id", ASCENDING)], name="message_id", unique=True)],
+    "ideas": [IndexModel([("id", ASCENDING)], name="id", unique=True),
+              IndexModel([("votes", DESCENDING), ("created_at", DESCENDING)], name="votes_desc")],
 }
 
 
@@ -140,15 +150,97 @@ async def chat(body: ChatIn):
                     yield f"data: {json.dumps({'delta': ev.content})}\n\n"
                 elif isinstance(ev, StreamDone):
                     break
-            await db.chat_messages.insert_one({"session_id": session_id, "role": "assistant",
+            message_id = str(uuid.uuid4())
+            await db.chat_messages.insert_one({"id": message_id, "session_id": session_id, "role": "assistant",
                                                "content": "".join(reply), "created_at": now_iso()})
-            yield f"data: {json.dumps({'done': True, 'session_id': session_id})}\n\n"
+            yield f"data: {json.dumps({'done': True, 'session_id': session_id, 'message_id': message_id})}\n\n"
         except Exception as exc:
             logger.error("chat error: %s", exc)
             yield f"data: {json.dumps({'error': 'Echo is offline for a moment. Try again shortly.'})}\n\n"
 
     return StreamingResponse(events(), media_type="text/event-stream",
                              headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"})
+
+
+def clean_for_tts(text: str) -> str:
+    text = emoji.replace_emoji(text, replace="")
+    text = re.sub(r"https?://\S+", "", text)
+    text = re.sub(r"[*_#>~|`]", "", text)
+    text = text.replace("Shoyeb", "Show-yeb")
+    return re.sub(r"\s+", " ", text).strip()[:4096]
+
+
+class TTSIn(BaseModel):
+    message_id: str = Field(max_length=64)
+
+
+@api.post("/tts")
+async def create_speech(body: TTSIn):
+    if not await db.tts_audio.find_one({"message_id": body.message_id}, {"_id": 1}):
+        msg = await db.chat_messages.find_one({"id": body.message_id, "role": "assistant"}, {"_id": 0, "content": 1})
+        if not msg:
+            raise HTTPException(status_code=404, detail="Message not found")
+        tts = OpenAITextToSpeech(api_key=os.environ["EMERGENT_LLM_KEY"])
+        try:
+            audio = await asyncio.wait_for(tts.generate_speech(
+                text=clean_for_tts(msg["content"]), model="gpt-4o-mini-tts", voice="ash", response_format="mp3",
+                instructions="Warm, confident, slightly futuristic young male voice. Natural conversational pace, friendly smile in the tone."),
+                timeout=45)
+        except Exception as exc:
+            logger.error("tts error: %s", exc)
+            raise HTTPException(status_code=502, detail="Voice unavailable right now")
+        await db.tts_audio.update_one({"message_id": body.message_id},
+                                      {"$setOnInsert": {"audio": Binary(audio), "created_at": now_iso()}}, upsert=True)
+    return {"url": f"/api/tts/{body.message_id}.mp3"}
+
+
+@api.get("/tts/{message_id}.mp3")
+async def get_speech(message_id: str):
+    doc = await db.tts_audio.find_one({"message_id": message_id}, {"_id": 0, "audio": 1})
+    if not doc:
+        raise HTTPException(status_code=404, detail="Not found")
+    return Response(content=bytes(doc["audio"]), media_type="audio/mpeg",
+                    headers={"Cache-Control": "public, max-age=31536000"})
+
+
+class IdeaIn(BaseModel):
+    name: str = Field(min_length=1, max_length=40)
+    title: str = Field(min_length=3, max_length=80)
+    details: str = Field(default="", max_length=600)
+
+
+class Idea(IdeaIn):
+    id: str
+    votes: int = 0
+    created_at: str
+
+
+class VoteIn(BaseModel):
+    voter: str = Field(min_length=8, max_length=64)
+
+
+@api.get("/ideas", response_model=List[Idea])
+async def list_ideas(limit: int = Query(60, ge=1, le=200)):
+    docs = await db.ideas.find({}, {"_id": 0, "voters": 0}).sort([("votes", -1), ("created_at", -1)]).limit(limit).to_list(limit)
+    return [Idea(**d) for d in docs]
+
+
+@api.post("/ideas", response_model=Idea)
+async def add_idea(body: IdeaIn):
+    idea = Idea(id=str(uuid.uuid4()), created_at=now_iso(), name=body.name.strip(),
+                title=body.title.strip(), details=body.details.strip())
+    await db.ideas.insert_one({**idea.model_dump(), "voters": []})
+    return idea
+
+
+@api.post("/ideas/{idea_id}/vote")
+async def vote_idea(idea_id: str, body: VoteIn):
+    res = await db.ideas.update_one({"id": idea_id, "voters": {"$ne": body.voter}},
+                                    {"$inc": {"votes": 1}, "$push": {"voters": body.voter}})
+    doc = await db.ideas.find_one({"id": idea_id}, {"_id": 0, "votes": 1})
+    if not doc:
+        raise HTTPException(status_code=404, detail="Idea not found")
+    return {"votes": doc["votes"], "counted": res.modified_count == 1}
 
 
 app.include_router(api)

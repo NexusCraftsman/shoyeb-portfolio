@@ -28,7 +28,7 @@ export const Hero = () => {
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_50%_at_70%_40%,rgba(212,255,58,0.10),transparent_70%)]" />
       <motion.div style={{ y: orbY, scale: orbScale, rotateX: rx, rotateY: ry }}
         className="absolute right-[-20%] top-[14%] w-[110vw] max-w-[760px] sm:right-[-6%] sm:w-[62vw] lg:top-[8%]">
-        <motion.img src="/img/orb.jpg" alt="Glowing neural sphere"
+        <motion.img src="/img/head.jpg" alt="Glowing neural AI head"
           initial={{ opacity: 0, scale: 0.8, filter: "blur(20px)" }}
           animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
           transition={{ duration: 2, ease: EASE, delay: 0.3 }}

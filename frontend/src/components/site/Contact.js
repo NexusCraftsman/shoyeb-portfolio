@@ -28,7 +28,7 @@ export const Contact = () => {
     <section id="contact" data-testid="contact-section" className="relative overflow-hidden border-t border-white/10">
       <div className="mx-auto grid max-w-7xl gap-16 px-5 py-32 sm:px-8 lg:grid-cols-12 lg:py-40">
         <div className="lg:col-span-6">
-          <Eyebrow>(05) — Contact</Eyebrow>
+          <Eyebrow>(07) — Contact</Eyebrow>
           <Reveal><h2 className="mt-6 font-display text-6xl font-bold leading-[0.9] tracking-tight sm:text-8xl">Let's build<br /><span className="text-lime">something.</span></h2></Reveal>
           <button data-testid="contact-email-copy-btn" onClick={copy}
             className="group mt-12 flex items-center gap-3 font-display text-2xl text-zinc-200 transition-colors duration-200 hover:text-lime sm:text-3xl">
