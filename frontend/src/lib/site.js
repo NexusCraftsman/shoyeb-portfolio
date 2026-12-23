@@ -33,16 +33,6 @@ export const PROJECTS = [
     problem: "[What problem did this solve, and for whom?]",
     approach: "[How you built it — models, tools, architecture.]",
     result: "[What happened after launch — impact, users, learnings.]" },
-  { id: "rag", no: "02", name: "[Project name] — Knowledge Engine", year: "[Year]", img: "/img/rag.jpg",
-    tags: ["RAG", "Search", "Embeddings"],
-    problem: "[What problem did this solve, and for whom?]",
-    approach: "[How you built it — models, tools, architecture.]",
-    result: "[What happened after launch — impact, users, learnings.]" },
-  { id: "vision", no: "03", name: "[Project name] — Vision System", year: "[Year]", img: "/img/vision.jpg",
-    tags: ["Computer vision", "ML"],
-    problem: "[What problem did this solve, and for whom?]",
-    approach: "[How you built it — models, tools, architecture.]",
-    result: "[What happened after launch — impact, users, learnings.]" },
 ];
 
 export const SKILLS = [

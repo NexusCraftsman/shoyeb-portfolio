@@ -1,10 +1,15 @@
-import { motion } from "framer-motion";
+import { motion, useScroll, useSpring } from "framer-motion";
 import { Logo } from "./Logo";
 import { EASE, scrollToId } from "@/lib/site";
 
 const LINKS = [["about", "About"], ["work", "Work"], ["echo", "Echo"], ["ideas", "Ideas"], ["wall", "Wall"], ["contact", "Contact"]];
 
-export const Nav = () => (
+export const Nav = () => {
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, { stiffness: 120, damping: 25 });
+  return (
+  <>
+  <motion.div data-testid="scroll-progress" style={{ scaleX }} className="fixed inset-x-0 top-0 z-[70] h-[2px] origin-left bg-gradient-to-r from-[#d4ff3a] to-[#5ce1ff]" />
   <motion.header
     initial={{ y: -80, opacity: 0 }}
     animate={{ y: 0, opacity: 1 }}
@@ -30,4 +35,6 @@ export const Nav = () => (
       </button>
     </nav>
   </motion.header>
-);
+  </>
+  );
+};
