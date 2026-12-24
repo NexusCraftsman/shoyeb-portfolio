@@ -39,6 +39,9 @@ Visitors (recruiters, collaborators, peers); Shoyeb as owner reading his inbox.
 - Project card zoom uses transform scale instead of width/height; removed heavy backdrop blurs + blend mode
 - Voice canvases only animate when visible/active
 
+## Iteration 6 (2026-12-24)
+- /inbox now has tabs: Messages + Wall pins; owner can remove pins (DELETE /api/guestbook/{id}, X-Inbox-Key)
+
 ## Placeholders
 Email shoyeb@example.com, social links "#", location "[Your city]", skills text.
 

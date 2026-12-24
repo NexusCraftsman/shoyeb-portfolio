@@ -116,6 +116,21 @@ async def add_guestbook(body: GuestbookIn):
     return entry
 
 
+def require_owner(key: str) -> None:
+    if not key or key != os.environ["INBOX_KEY"]:
+        raise HTTPException(status_code=401, detail="Invalid key")
+
+
+# ----- Owner only: remove a pin from the wall (needs INBOX_KEY) -----
+@api.delete("/guestbook/{entry_id}")
+async def delete_guestbook(entry_id: str, x_inbox_key: str = Header(default="")):
+    require_owner(x_inbox_key)
+    res = await db.guestbook.delete_one({"id": entry_id})
+    if res.deleted_count == 0:
+        raise HTTPException(status_code=404, detail="Pin not found")
+    return {"ok": True}
+
+
 # ----- Contact form: saves a message for you -----
 @api.post("/contact")
 async def add_contact(body: ContactIn):
@@ -127,8 +142,7 @@ async def add_contact(body: ContactIn):
 # ----- Private inbox: returns contact messages, needs the INBOX_KEY -----
 @api.get("/inbox", response_model=List[ContactMsg])
 async def inbox(x_inbox_key: str = Header(default="")):
-    if not x_inbox_key or x_inbox_key != os.environ["INBOX_KEY"]:
-        raise HTTPException(status_code=401, detail="Invalid key")
+    require_owner(x_inbox_key)
     docs = await db.contacts.find({}, {"_id": 0}).sort("created_at", -1).to_list(500)
     return [ContactMsg(**d) for d in docs]
 
