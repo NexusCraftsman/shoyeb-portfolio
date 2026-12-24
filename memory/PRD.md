@@ -34,6 +34,11 @@ Visitors (recruiters, collaborators, peers); Shoyeb as owner reading his inbox.
 - Talk to Echo: mic button records (MediaRecorder, 30s cap) -> POST /api/transcribe (gpt-4o-mini-transcribe) -> chat -> auto-plays spoken reply
 - Voice visualizer (Wave.js): glowing ring around Echo avatar + wave strip, driven by Web Audio analyser (cyan = listening, lime = speaking)
 
+## Iteration 5 (2026-12-24) — scroll performance
+- Images compressed (~7MB -> ~0.5MB), unused images removed; grain overlay made static; blur removed from reveals
+- Project card zoom uses transform scale instead of width/height; removed heavy backdrop blurs + blend mode
+- Voice canvases only animate when visible/active
+
 ## Placeholders
 Email shoyeb@example.com, social links "#", location "[Your city]", skills text.
 

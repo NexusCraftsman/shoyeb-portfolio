@@ -182,7 +182,7 @@ export const Echo = () => {
           </div>
         </div>
         <Reveal className="lg:col-span-7">
-          <div className="overflow-hidden rounded-3xl border border-white/10 bg-[#0c0d12]/90 shadow-[0_0_120px_-40px_rgba(212,255,58,0.35)] backdrop-blur-xl">
+          <div className="overflow-hidden rounded-3xl border border-white/10 bg-[#0c0d12] shadow-[0_0_120px_-40px_rgba(212,255,58,0.35)]">
             <div className="flex items-center gap-2 border-b border-white/10 px-3 py-2">
               <VoiceRing analyserRef={analyser} mode={mode}>
                 <span className={`relative flex h-9 w-9 items-center justify-center rounded-full text-black transition-colors duration-300 ${mode === "listening" ? "bg-[#5ce1ff]" : "bg-lime"}`}><Bot className="h-5 w-5" /></span>

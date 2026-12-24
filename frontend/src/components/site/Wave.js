@@ -9,26 +9,32 @@ const sample = (analyser, buf, t, mode, i, n) => {
   return base * (0.6 + 0.4 * Math.sin(t / 180 + i * 0.6)) * (mode === "idle" ? 1 : 0.7 + Math.random() * 0.3);
 };
 
-const useDraw = (ref, analyserRef, mode, draw) => {
+const useDraw = (ref, analyserRef, mode, draw, alwaysOn) => {
   useEffect(() => {
     const c = ref.current;
     const ctx = c.getContext("2d");
-    const dpr = window.devicePixelRatio || 1;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
     c.width = c.offsetWidth * dpr;
     c.height = c.offsetHeight * dpr;
     ctx.scale(dpr, dpr);
     const buf = new Uint8Array(128);
-    let id;
-    const loop = (t) => {
+    let id = null, visible = false;
+    const frame = (t) => {
       const an = analyserRef.current;
       if (an) an.getByteFrequencyData(buf);
       ctx.clearRect(0, 0, c.offsetWidth, c.offsetHeight);
       draw(ctx, c.offsetWidth, c.offsetHeight, (i, n) => sample(an, buf, t, mode, i, n), COLORS[mode]);
-      id = requestAnimationFrame(loop);
     };
-    id = requestAnimationFrame(loop);
-    return () => cancelAnimationFrame(id);
-  }, [ref, analyserRef, mode, draw]);
+    const loop = (t) => { frame(t); id = visible ? requestAnimationFrame(loop) : null; };
+    const active = mode !== "idle" || alwaysOn;
+    frame(0);
+    const io = new IntersectionObserver(([e]) => {
+      visible = e.isIntersecting && active;
+      if (visible && id === null) id = requestAnimationFrame(loop);
+    });
+    io.observe(c);
+    return () => { io.disconnect(); if (id !== null) cancelAnimationFrame(id); };
+  }, [ref, analyserRef, mode, draw, alwaysOn]);
 };
 
 const drawRing = (ctx, w, h, level, rgb) => {
@@ -63,7 +69,7 @@ const drawStrip = (ctx, w, h, level, rgb) => {
 
 export const VoiceRing = ({ analyserRef, mode, children }) => {
   const ref = useRef(null);
-  useDraw(ref, analyserRef, mode, drawRing);
+  useDraw(ref, analyserRef, mode, drawRing, true);
   return (
     <div data-testid="voice-ring" data-mode={mode} className="relative flex h-16 w-16 shrink-0 items-center justify-center">
       <canvas ref={ref} className="absolute inset-0 h-full w-full" />
@@ -74,7 +80,7 @@ export const VoiceRing = ({ analyserRef, mode, children }) => {
 
 export const VoiceStrip = ({ analyserRef, mode }) => {
   const ref = useRef(null);
-  useDraw(ref, analyserRef, mode, drawStrip);
+  useDraw(ref, analyserRef, mode, drawStrip, false);
   const on = mode !== "idle";
   return (
     <div data-testid="voice-strip" className={`overflow-hidden border-b border-white/10 transition-[height,opacity] duration-500 ${on ? "h-16 opacity-100" : "h-0 opacity-0"}`}>

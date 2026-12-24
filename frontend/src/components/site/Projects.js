@@ -14,9 +14,8 @@ const Block = ({ label, text }) => (
 const Project = ({ p }) => {
   const ref = useRef(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end end"] });
-  const w = useTransform(scrollYProgress, [0, 0.55], ["62%", "100%"]);
-  const h = useTransform(scrollYProgress, [0, 0.55], ["58%", "100%"]);
-  const radius = useTransform(scrollYProgress, [0, 0.55], [32, 0]);
+  const scale = useTransform(scrollYProgress, [0, 0.55], [0.62, 1]);
+  const radius = useTransform(scrollYProgress, [0, 0.55], [40, 0]);
   const imgScale = useTransform(scrollYProgress, [0, 1], [1.35, 1]);
   const titleOp = useTransform(scrollYProgress, [0.25, 0.5], [1, 0]);
   const caseOp = useTransform(scrollYProgress, [0.55, 0.75], [0, 1]);
@@ -25,8 +24,8 @@ const Project = ({ p }) => {
   return (
     <div ref={ref} data-testid={`project-${p.id}`} className="relative h-[220vh]">
       <div className="sticky top-0 flex h-[100svh] items-center justify-center overflow-hidden">
-        <motion.div style={{ width: w, height: h, borderRadius: radius }} className="relative min-w-[88%] overflow-hidden sm:min-w-0">
-          <motion.img style={{ scale: imgScale }} src={p.img} alt={p.name} className="absolute inset-0 h-full w-full object-cover" />
+        <motion.div style={{ scale, borderRadius: radius }} className="relative h-full w-full overflow-hidden will-change-transform">
+          <motion.img style={{ scale: imgScale }} src={p.img} alt={p.name} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover will-change-transform" />
           <div className="absolute inset-0 bg-gradient-to-t from-[#050507] via-[#050507]/55 to-[#050507]/10" />
           <motion.div style={{ opacity: titleOp }} className="absolute inset-x-0 bottom-0 p-6 sm:p-10">
             <p className="font-mono text-xs text-lime">{p.no} — {p.year}</p>
@@ -36,11 +35,11 @@ const Project = ({ p }) => {
             className="absolute inset-0 flex flex-col justify-end gap-8 p-6 pb-14 sm:p-12 lg:p-20">
             <div>
               <div className="flex flex-wrap gap-2">
-                {p.tags.map((t) => <span key={t} className="rounded-full border border-white/20 bg-black/40 px-3 py-1 font-mono text-xs text-zinc-200 backdrop-blur-md">{t}</span>)}
+                {p.tags.map((t) => <span key={t} className="rounded-full border border-white/20 bg-black/70 px-3 py-1 font-mono text-xs text-zinc-200">{t}</span>)}
               </div>
               <h3 className="mt-5 max-w-4xl font-display text-4xl font-bold leading-[0.95] tracking-tight sm:text-6xl lg:text-7xl">{p.name}</h3>
             </div>
-            <div className="grid max-w-5xl gap-6 rounded-3xl border border-white/10 bg-black/50 p-6 backdrop-blur-xl sm:grid-cols-3 sm:p-8">
+            <div className="grid max-w-5xl gap-6 rounded-3xl border border-white/10 bg-black/75 p-6 sm:grid-cols-3 sm:p-8">
               <Block label="Problem" text={p.problem} />
               <Block label="Approach" text={p.approach} />
               <Block label="Result" text={p.result} />

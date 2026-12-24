@@ -29,8 +29,8 @@ export const Scramble = ({ text, delay = 0 }) => {
 export const Reveal = ({ children, delay = 0, className = "" }) => (
   <motion.div
     className={className}
-    initial={{ opacity: 0.15, y: 48, filter: "blur(6px)" }}
-    whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+    initial={{ opacity: 0.15, y: 48 }}
+    whileInView={{ opacity: 1, y: 0 }}
     viewport={{ once: true, amount: 0.15 }}
     transition={{ duration: 1, ease: EASE, delay }}
   >

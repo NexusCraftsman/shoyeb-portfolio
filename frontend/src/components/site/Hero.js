@@ -61,7 +61,7 @@ export const Hero = () => {
           initial={{ opacity: 0, scale: 0.8, filter: "blur(20px)" }}
           animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
           transition={{ duration: 2, ease: EASE, delay: 0.3 }}
-          className="relative w-full mix-blend-screen [mask-image:radial-gradient(circle,black_55%,transparent_72%)]" />
+          className="relative w-full [mask-image:radial-gradient(circle,black_55%,transparent_72%)]" />
         </motion.div>
       </motion.div>
 
