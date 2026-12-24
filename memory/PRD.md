@@ -32,6 +32,7 @@ Visitors (recruiters, collaborators, peers); Shoyeb as owner reading his inbox.
 ## Iteration 4 (2026-12-23)
 - Glitch hover (.glitch in index.css) on nav links + main buttons
 - Talk to Echo: mic button records (MediaRecorder, 30s cap) -> POST /api/transcribe (gpt-4o-mini-transcribe) -> chat -> auto-plays spoken reply
+- Voice visualizer (Wave.js): glowing ring around Echo avatar + wave strip, driven by Web Audio analyser (cyan = listening, lime = speaking)
 
 ## Placeholders
 Email shoyeb@example.com, social links "#", location "[Your city]", skills text.
